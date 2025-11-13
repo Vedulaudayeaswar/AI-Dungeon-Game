@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Dungeon - Chamber of Trials</title>
+    <link rel="stylesheet" href="/styles/levels.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="levels-background">
+      <div class="dungeon-atmosphere"></div>
+      <div class="torch-flames"></div>
+
+      <div class="header">
+        <h1 class="chamber-title">Chamber of Trials</h1>
+        <div class="header-actions">
+          <div
+            class="leaderboard-icon"
+            onclick="openLeaderboard()"
+            title="View Leaderboard"
+          >
+            <div class="trophy-icon">🏆</div>
+            <div class="icon-label">Leaderboard</div>
+          </div>
+          <div
+            class="feedback-icon"
+            onclick="openFeedbackModal()"
+            title="Send Feedback"
+          >
+            <div class="trophy-icon">💬</div>
+            <div class="icon-label">Feedback</div>
+          </div>
+          <div class="player-info">
+            <span class="welcome-text"
+              >Welcome, <span id="playerName">Brave Soul</span></span
+            >
+            <button class="logout-btn" onclick="logout()">Exit Realm</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="levels-container">
+        <div class="level-path">
+          <!-- Level 1 -->
+          <div class="level-node" data-level="1" onclick="selectLevel(1)">
+            <div class="level-crystal completed" id="crystal1">
+              <div class="crystal-glow"></div>
+              <div class="level-number">1</div>
+            </div>
+            <div class="level-info">
+              <h3>Whispering Shadows</h3>
+              <p>Begin your journey in the entrance chamber</p>
+              <div class="level-status" id="status1">Available</div>
+            </div>
+          </div>
+
+          <!-- Level 2 -->
+          <div class="level-node" data-level="2" onclick="selectLevel(2)">
+            <div class="level-crystal" id="crystal2">
+              <div class="crystal-glow"></div>
+              <div class="level-number">2</div>
+            </div>
+            <div class="level-info">
+              <h3>Crystal Caverns</h3>
+              <p>Navigate through mystical underground passages</p>
+              <div class="level-status" id="status2">Available</div>
+            </div>
+          </div>
+
+          <!-- Level 3 -->
+          <div class="level-node" data-level="3" onclick="selectLevel(3)">
+            <div class="level-crystal" id="crystal3">
+              <div class="crystal-glow"></div>
+              <div class="level-number">3</div>
+            </div>
+            <div class="level-info">
+              <h3>Flame Guardian's Lair</h3>
+              <p>Face the ancient fire spirit</p>
+              <div class="level-status" id="status3">Available</div>
+            </div>
+          </div>
+
+          <!-- Level 4 -->
+          <div class="level-node" data-level="4" onclick="selectLevel(4)">
+            <div class="level-crystal" id="crystal4">
+              <div class="crystal-glow"></div>
+              <div class="level-number">4</div>
+            </div>
+            <div class="level-info">
+              <h3>Mirror of Souls</h3>
+              <p>Confront your deepest fears</p>
+              <div class="level-status" id="status4">Available</div>
+            </div>
+          </div>
+
+          <!-- Level 5 -->
+          <div class="level-node" data-level="5" onclick="selectLevel(5)">
+            <div class="level-crystal" id="crystal5">
+              <div class="crystal-glow"></div>
+              <div class="level-number">5</div>
+            </div>
+            <div class="level-info">
+              <h3>Master's Sanctum</h3>
+              <p>The final trial awaits the worthy</p>
+              <div class="level-status" id="status5">Available</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Indicator -->
+      <div class="progress-indicator">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-text" id="progressText"
+          >Progress: 0/5 Trials Completed</span
+        >
+      </div>
+
+      <!-- Difficulty Selection Modal -->
+      <div class="modal" id="difficultyModal">
+        <div class="modal-content">
+          <h2 id="modalTitle">Choose Your Challenge</h2>
+          <p id="modalDescription">Select the difficulty for this trial</p>
+
+          <div class="difficulty-options">
+            <div
+              class="difficulty-card easy"
+              onclick="selectDifficulty('easy')"
+            >
+              <div class="difficulty-icon">🌱</div>
+              <h3>Novice Path</h3>
+              <p>For those new to the mystical arts</p>
+              <ul>
+                <li>Helpful hints provided</li>
+                <li>Forgiving choices</li>
+                <li>Extended time limits</li>
+              </ul>
+            </div>
+
+            <div
+              class="difficulty-card medium"
+              onclick="selectDifficulty('medium')"
+            >
+              <div class="difficulty-icon">⚡</div>
+              <h3>Adept Challenge</h3>
+              <p>For experienced adventurers</p>
+              <ul>
+                <li>Balanced difficulty</li>
+                <li>Moderate consequences</li>
+                <li>Standard time limits</li>
+              </ul>
+            </div>
+
+            <div
+              class="difficulty-card hard"
+              onclick="selectDifficulty('hard')"
+            >
+              <div class="difficulty-icon">🔥</div>
+              <h3>Master's Trial</h3>
+              <p>For the bravest souls</p>
+              <ul>
+                <li>Maximum challenge</li>
+                <li>Permanent consequences</li>
+                <li>Limited time</li>
+              </ul>
+            </div>
+          </div>
+
+          <button
+            class="magical-btn secondary"
+            onclick="closeDifficultyModal()"
+          >
+            <span class="btn-text">Cancel</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Feedback Modal -->
+      <div class="modal" id="feedbackModal" style="display: none">
+        <div class="modal-content">
+          <h2>🎮 Share Your Feedback 🌟</h2>
+          <p>Enjoyed the game? We'd love to hear from you!</p>
+
+          <div class="feedback-form">
+            <div class="input-group">
+              <label for="feedbackEmail"
+                >📧 Enter your email to receive the feedback form:</label
+              >
+              <input
+                type="email"
+                id="feedbackEmail"
+                placeholder="your.email@example.com"
+                class="feedback-input"
+              />
+            </div>
+
+            <div class="feedback-message" id="feedbackMessage"></div>
+
+            <div class="modal-buttons">
+              <button class="magical-btn" onclick="sendFeedbackEmail()">
+                <span class="btn-text">✨ Send Me the Form</span>
+              </button>
+              <button
+                class="magical-btn secondary"
+                onclick="closeFeedbackModal()"
+              >
+                <span class="btn-text">Cancel</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/scripts/levels.js"></script>
+  </body>
+</html>

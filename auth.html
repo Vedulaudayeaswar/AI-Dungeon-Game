@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Dungeon - Portal Access</title>
+    <link rel="stylesheet" href="/styles/auth.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="auth-background">
+      <div class="magic-particles"></div>
+      <div class="floating-books"></div>
+
+      <div class="auth-container">
+        <div class="spell-book">
+          <div class="book-cover">
+            <h1 class="book-title">Portal Access</h1>
+            <div class="mystical-symbol">⚡</div>
+          </div>
+
+          <div class="book-pages">
+            <!-- Login Form -->
+            <div class="page login-page active" id="loginPage">
+              <h2 class="page-title">Enter Your Credentials</h2>
+              <p class="page-subtitle">
+                Prove your identity to access the magical realm
+              </p>
+
+              <form class="magical-form" id="loginForm">
+                <div class="input-group">
+                  <label for="loginUsername">Wizard Name</label>
+                  <input
+                    type="text"
+                    id="loginUsername"
+                    name="username"
+                    required
+                  />
+                  <div class="input-glow"></div>
+                </div>
+
+                <div class="input-group">
+                  <label for="loginPassword">Secret Incantation</label>
+                  <input
+                    type="password"
+                    id="loginPassword"
+                    name="password"
+                    required
+                  />
+                  <div class="input-glow"></div>
+                </div>
+
+                <button type="submit" class="magical-btn primary">
+                  <span class="btn-text">Cast Login Spell</span>
+                  <div class="btn-magic"></div>
+                </button>
+              </form>
+
+              <div class="page-switch">
+                <p>
+                  New to the realm?
+                  <span class="switch-link" onclick="switchToRegister()"
+                    >Register Your Spirit</span
+                  >
+                </p>
+              </div>
+            </div>
+
+            <!-- Register Form -->
+            <div class="page register-page" id="registerPage">
+              <h2 class="page-title">Register Your Spirit</h2>
+              <p class="page-subtitle">
+                Bind your essence to the magical realm
+              </p>
+
+              <form class="magical-form" id="registerForm">
+                <div class="input-group">
+                  <label for="registerUsername">Choose Your Wizard Name</label>
+                  <input
+                    type="text"
+                    id="registerUsername"
+                    name="username"
+                    required
+                  />
+                  <div class="input-glow"></div>
+                </div>
+
+                <div class="input-group">
+                  <label for="registerEmail">Mystical Communication</label>
+                  <input
+                    type="email"
+                    id="registerEmail"
+                    name="email"
+                    required
+                  />
+                  <div class="input-glow"></div>
+                </div>
+
+                <div class="input-group">
+                  <label for="registerPassword"
+                    >Create Secret Incantation</label
+                  >
+                  <input
+                    type="password"
+                    id="registerPassword"
+                    name="password"
+                    required
+                  />
+                  <div class="input-glow"></div>
+                </div>
+
+                <div class="input-group">
+                  <label for="confirmPassword">Confirm Your Incantation</label>
+                  <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    required
+                  />
+                  <div class="input-glow"></div>
+                </div>
+
+                <button type="submit" class="magical-btn primary">
+                  <span class="btn-text">Bind Your Spirit</span>
+                  <div class="btn-magic"></div>
+                </button>
+              </form>
+
+              <div class="page-switch">
+                <p>
+                  Already bound to the realm?
+                  <span class="switch-link" onclick="switchToLogin()"
+                    >Cast Login Spell</span
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success Modal -->
+      <div class="modal" id="successModal">
+        <div class="modal-content">
+          <div class="success-animation">
+            <div class="magic-circle"></div>
+            <div class="success-icon">✓</div>
+          </div>
+          <h2>Portal Activated!</h2>
+          <p id="successMessage">Welcome to the realm, brave soul!</p>
+          <button class="magical-btn primary" onclick="proceedToLevels()">
+            <span class="btn-text">Enter the Dungeon</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Error Modal -->
+      <div class="modal" id="errorModal">
+        <div class="modal-content error">
+          <div class="error-animation">
+            <div class="error-icon">⚠</div>
+          </div>
+          <h2>Spell Failed!</h2>
+          <p id="errorMessage">Your incantation was not recognized.</p>
+          <button class="magical-btn secondary" onclick="closeModal()">
+            <span class="btn-text">Try Again</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/scripts/auth.js"></script>
+  </body>
+</html>

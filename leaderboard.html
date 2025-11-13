@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leaderboard - AI Dungeon</title>
+    <link rel="stylesheet" href="/styles/leaderboard.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="leaderboard-container">
+      <!-- Header -->
+      <div class="leaderboard-header">
+        <button class="back-btn" onclick="returnToLevels()">
+          ← Back to Levels
+        </button>
+        <h1 class="leaderboard-title">🏆 Champions Leaderboard 🏆</h1>
+        <div class="refresh-btn" onclick="refreshLeaderboard()">🔄 Refresh</div>
+      </div>
+
+      <!-- Stats Summary -->
+      <div class="stats-summary">
+        <div class="stat-card">
+          <div class="stat-number" id="totalPlayers">-</div>
+          <div class="stat-label">Total Players</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="completedLevels">-</div>
+          <div class="stat-label">Levels Completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="topScore">-</div>
+          <div class="stat-label">Highest Score</div>
+        </div>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="filter-section">
+        <button
+          class="filter-btn active"
+          onclick="filterLeaderboard('all')"
+          data-filter="all"
+        >
+          All Players
+        </button>
+        <button
+          class="filter-btn"
+          onclick="filterLeaderboard('level')"
+          data-filter="level"
+        >
+          By Level
+        </button>
+        <button
+          class="filter-btn"
+          onclick="filterLeaderboard('score')"
+          data-filter="score"
+        >
+          By Score
+        </button>
+        <button
+          class="filter-btn"
+          onclick="filterLeaderboard('recent')"
+          data-filter="recent"
+        >
+          Recent
+        </button>
+      </div>
+
+      <!-- Level Filter (hidden by default) -->
+      <div class="level-filter" id="levelFilter" style="display: none">
+        <label for="levelSelect">Filter by Level:</label>
+        <select id="levelSelect" onchange="filterByLevel()">
+          <option value="all">All Levels</option>
+          <option value="1">Level 1 - Whispering Shadows</option>
+          <option value="2">Level 2 - Crystal Caverns</option>
+          <option value="3">Level 3 - Flame Guardian's Lair</option>
+          <option value="4">Level 4 - Mirror of Souls</option>
+          <option value="5">Level 5 - Master's Sanctum</option>
+        </select>
+      </div>
+
+      <!-- Loading Indicator -->
+      <div class="loading-indicator" id="loadingIndicator">
+        <div class="loading-spinner"></div>
+        <p>Loading leaderboard data...</p>
+      </div>
+
+      <!-- Leaderboard Table -->
+      <div class="leaderboard-content" id="leaderboardContent">
+        <div class="leaderboard-table">
+          <div class="table-header">
+            <div class="rank-col">Rank</div>
+            <div class="player-col">Player</div>
+            <div class="level-col">Level</div>
+            <div class="score-col">Score</div>
+            <div class="completion-col">Completion</div>
+            <div class="date-col">Date</div>
+          </div>
+          <div class="table-body" id="leaderboardTableBody">
+            <!-- Dynamic leaderboard entries will be inserted here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState" style="display: none">
+        <div class="empty-icon">🎮</div>
+        <h3>No Players Yet</h3>
+        <p>
+          Be the first to complete a level and claim your spot on the
+          leaderboard!
+        </p>
+        <button class="magical-btn" onclick="returnToLevels()">
+          Start Playing
+        </button>
+      </div>
+
+      <!-- Error State -->
+      <div class="error-state" id="errorState" style="display: none">
+        <div class="error-icon">⚠️</div>
+        <h3>Connection Error</h3>
+        <p>
+          Unable to load leaderboard data. Please check your connection and try
+          again.
+        </p>
+        <button class="magical-btn" onclick="refreshLeaderboard()">
+          Retry
+        </button>
+      </div>
+    </div>
+
+    <!-- Player Details Modal -->
+    <div class="modal" id="playerModal" style="display: none">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalPlayerName">Player Details</h2>
+          <span class="close-modal" onclick="closePlayerModal()">&times;</span>
+        </div>
+        <div class="modal-body" id="modalPlayerDetails">
+          <!-- Player details will be loaded here -->
+        </div>
+      </div>
+    </div>
+
+    <script src="/scripts/leaderboard.js"></script>
+  </body>
+</html>

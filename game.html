@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Dungeon - Adventure Awaits</title>
+    <link rel="stylesheet" href="/styles/game.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- LOADING SCREEN -->
+    <div id="loadingScreen" class="loading-screen">
+      <div class="loading-content">
+        <img src="/static/loading_screen.jpg" alt="Loading" class="loading-image" />
+        <div class="loading-text">
+          <h2>🏰 Preparing Your Adventure...</h2>
+          <div class="loading-spinner"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comic-game-container" id="gameContainer" style="display: none;">
+      <!-- Game Header -->
+      <div class="game-header">
+        <div class="header-left">
+          <button class="back-btn" onclick="returnToLevels()">
+            ← Back to Trials
+          </button>
+          <div class="level-info">
+            <span id="currentLevel">Level 1</span>
+            <span class="separator">|</span>
+            <span id="currentDifficulty">Medium</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <!-- Voice Toggle Button -->
+          <button class="voice-toggle-btn" id="voiceToggleBtn" onclick="toggleVoiceNarration()" title="Toggle Terrifying Voice">
+            <span id="voiceIcon">🔊</span>
+          </button>
+
+          <!-- Treasure Box Inventory -->
+          <div class="treasure-box" id="treasureBox" onclick="openInventory()">
+            <img src="/inventory.jpg" alt="Inventory" class="treasure-icon" />
+            <div class="spell-count" id="spellCount">0</div>
+          </div>
+
+          <div class="health-indicator">
+            <span class="health-label">Health</span>
+            <div class="health-bar">
+              <div class="health-fill" id="healthFill"></div>
+              <span class="health-text" id="healthText">100/100</span>
+            </div>
+          </div>
+
+          <div class="score-indicator">
+            <span class="score-label">Score</span>
+            <span class="score-value" id="scoreValue">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comic Book Game Area -->
+      <div class="comic-panel-container" id="storyMode">
+        <!-- Character Scene Area - Images and overlays with proper z-index -->
+        <div class="character-scene-area">
+          <div class="character-illustration" id="characterScene">
+            <!-- Background Images (z-index: -1) -->
+            <div class="scene-background" id="sceneBackground">
+              <div class="scene-placeholder" id="scenePlaceholder">
+                🏰 Character illustrations will appear here 🧙‍♂️
+              </div>
+            </div>
+
+            <!-- Combat Arena Background Image (z-index: 0) -->
+            <div class="combat-arena-background" id="combatArenaBackground" style="display: none;">
+              <!-- Arena images will be dynamically loaded here -->
+            </div>
+
+            <!-- LLM Text Overlay (z-index: 1) -->
+            <div class="llm-text-overlay" id="llmTextOverlay" style="display: none;">
+              <div class="dialogue-panels" id="dialoguePanels">
+                <!-- Dynamic dialogue bubbles will be inserted here -->
+              </div>
+            </div>
+
+            <!-- Combat Characters Overlay (z-index: 2) -->
+            <div class="combat-characters-overlay" id="combatCharacters" style="display: none;">
+              <!-- Advanced Canvas Animation Layer -->
+              <canvas id="combatCanvas" class="combat-canvas"></canvas>
+
+              <!-- Hero Side -->
+              <div class="hero-side">
+                <div class="hero-sprite" id="heroSprite">
+                  <div class="pixel-hero">
+                    <div class="hero-body"></div>
+                    <div class="hero-shield"></div>
+                    <div class="hero-wand"></div>
+                  </div>
+                  <!-- Haki Aura Effect -->
+                  <div class="haki-aura" id="heroHakiAura"></div>
+                </div>
+                <!-- Hero HP/Mana bars above hero -->
+                <div class="character-stats hero-stats" id="heroStats">
+                  <div class="hero-hp-container">
+                    <div class="hp-label">Hero HP</div>
+                    <div class="hp-bar">
+                      <div class="hp-fill hero-hp-fill" id="heroHpFill"></div>
+                      <div class="hp-text" id="heroHpText">100/100</div>
+                    </div>
+                  </div>
+                  <div class="hero-mana-container">
+                    <div class="mana-label">Hero Mana</div>
+                    <div class="mana-bar">
+                      <div class="mana-fill hero-mana-fill" id="heroManaFill"></div>
+                      <div class="mana-text" id="heroManaText">100/100</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Combat Effects Area -->
+              <div class="combat-effects" id="combatEffects">
+                <!-- Attack animations will appear here -->
+              </div>
+
+              <!-- Monster Side -->
+              <div class="monster-side">
+                <!-- Monster HP bar above monster -->
+                <div class="character-stats monster-stats" id="monsterStats">
+                  <div class="monster-hp-container">
+                    <div class="hp-label" id="monsterHpLabel">Monster HP</div>
+                    <div class="hp-bar">
+                      <div class="hp-fill monster-hp-fill" id="monsterHpFill"></div>
+                      <div class="hp-text" id="monsterHpText">100/100</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="monster-sprite" id="monsterSprite">
+                  <!-- Monster will be rendered here -->
+                  <!-- Monster Haki Aura Effect -->
+                  <div class="haki-aura" id="monsterHakiAura"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+
+      <!-- Right Side - Choices -->
+      <div class="choices-section">
+        <div class="choice-header">
+          <h3 id="choicesTitle">Your Actions</h3>
+          <div class="player-avatar">
+            <div class="avatar-image">⚔️</div>
+            <span id="playerName">Adventurer</span>
+          </div>
+        </div>
+
+        <!-- Story Mode Choices -->
+        <div class="choices-container" id="choiceButtons">
+          <!-- Dynamic choices will be inserted here -->
+        </div>
+
+        <!-- Combat Mode Attacks (hidden by default) -->
+        <div class="attacks-container" id="attackButtons" style="display: none">
+          <!-- Recommendation Section -->
+          <div class="recommendations-section" id="recommendationsSection">
+            <!-- AI buttons will be added here dynamically -->
+          </div>
+
+          <!-- AI Attack Recommendation Display -->
+          <div class="ai-recommendation" id="aiRecommendation" style="display: none">
+            <div class="recommendation-header">
+              <span class="recommendation-icon">⚔️</span>
+              <span class="recommendation-title">AI Recommends Attack</span>
+            </div>
+            <div class="recommendation-body">
+              <div class="recommended-attack">
+                <span class="attack-label">Best Attack:</span>
+                <span class="attack-name" id="recommendedAttackName">Fire</span>
+              </div>
+              <div class="confidence-meter">
+                <span class="confidence-label">Confidence:</span>
+                <span class="confidence-value" id="attackConfidence">85%</span>
+              </div>
+              <div class="recommendation-reason" id="recommendationReason">
+                Strategic choice based on combat analysis
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Spell Recommendation Display -->
+          <div class="ai-recommendation spell-rec" id="spellRecommendation" style="display: none">
+            <div class="recommendation-header">
+              <span class="recommendation-icon">🔮</span>
+              <span class="recommendation-title">AI Recommends Spell</span>
+            </div>
+            <div class="recommendation-body">
+              <div class="recommended-attack">
+                <span class="attack-label">Best Spell:</span>
+                <span class="attack-name" id="recommendedSpellName">Freeze</span>
+              </div>
+              <div class="confidence-meter">
+                <span class="confidence-label">Confidence:</span>
+                <span class="confidence-value" id="spellConfidence">90%</span>
+              </div>
+              <div class="recommendation-reason" id="spellRecommendationReason">
+                Optimal spell for current situation
+              </div>
+            </div>
+          </div>
+
+          <div class="attacks-grid" id="attacksGrid">
+            <!-- Attack buttons will be generated here -->
+          </div>
+
+          <div class="spells-grid" id="spellsGrid">
+            <!-- Spell buttons will be generated here -->
+          </div>
+        </div>
+
+        <!-- Action Feedback -->
+        <div class="action-feedback" id="actionFeedback">
+          <div class="feedback-text"></div>
+        </div>
+
+        <!-- Combat Feedback -->
+        <div class="combat-feedback" id="combatFeedback" style="display: none">
+          <!-- Combat messages appear here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">The Dungeon Master is weaving your tale...</p>
+        <div class="loading-dots">
+          <span>.</span>
+          <span>.</span>
+          <span>.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level Complete Modal -->
+    <div class="modal" id="levelCompleteModal">
+      <div class="modal-content success">
+        <div class="success-animation">
+          <div class="golden-glow"></div>
+          <div class="success-icon">⭐</div>
+        </div>
+        <h2>Trial Completed!</h2>
+        <p id="completionMessage">
+          You have successfully navigated through the mystical challenges!
+        </p>
+        <div class="completion-stats">
+          <div class="stat">
+            <span class="stat-label">Final Score</span>
+            <span class="stat-value" id="finalScore">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Choices Made</span>
+            <span class="stat-value" id="choiceCount">0</span>
+          </div>
+        </div>
+        <div class="completion-actions">
+          <button class="magical-btn primary" onclick="proceedToNextLevel()">
+            <span class="btn-text">Continue Journey</span>
+          </button>
+          <button class="magical-btn secondary" onclick="restartLevel()">
+            <span class="btn-text">Replay Trial</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div class="modal" id="gameOverModal">
+      <div class="modal-content error">
+        <div class="error-animation">
+          <div class="error-icon">💀</div>
+        </div>
+        <h2>Trial Failed</h2>
+        <p id="gameOverMessage">
+          Your spirit has been consumed by the darkness...
+        </p>
+        <div class="completion-actions">
+          <button class="magical-btn primary" onclick="restartLevel()">
+            <span class="btn-text">Try Again</span>
+          </button>
+          <button class="magical-btn secondary" onclick="returnToLevels()">
+            <span class="btn-text">Return to Trials</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inventory Modal -->
+    <div class="inventory-modal" id="inventoryModal" style="display: none">
+      <div class="inventory-content">
+        <div class="inventory-header">
+          <img
+            src="/inventoryopen.jpg"
+            alt="Open Inventory"
+            class="inventory-bg"
+          />
+          <h2>🎒 Spell Inventory</h2>
+        </div>
+        <div class="spells-container" id="spellsContainer">
+          <!-- Spells will be dynamically added here -->
+        </div>
+        <button class="close-inventory" onclick="closeInventory()">
+          Close
+        </button>
+      </div>
+    </div>
+
+    <script src="/scripts/game.js"></script>
+  </body>
+</html>

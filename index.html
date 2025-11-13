@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Dungeon - Welcome to the Magical Realm</title>
+    <link rel="stylesheet" href="/styles/welcome.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Video Background Section -->
+    <div class="video-section">
+      <video
+        id="introVideo"
+        class="background-video"
+        autoplay
+        muted
+        playsinline
+      >
+        <source src="/introvideo.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      <!-- Overlay for better text visibility -->
+      <div class="video-overlay"></div>
+
+      <div class="welcome-container">
+        <div class="welcome-content">
+          <h1 class="title magical-text">
+            <span class="word">Welcome</span>
+            <span class="word">to</span>
+            <span class="word">the</span>
+            <span class="word">Realm</span>
+            <span class="word">of</span>
+            <span class="word">Mystery</span>
+          </h1>
+
+          <div class="subtitle">
+            <p class="mystical-quote">
+              "In the depths of ancient chambers, where shadows dance with
+              light,
+            </p>
+            <p class="mystical-quote">
+              Your destiny awaits to unfold through choices of might."
+            </p>
+          </div>
+
+          <div class="crystal-ball">
+            <div class="crystal-glow"></div>
+            <div class="crystal-core"></div>
+          </div>
+
+          <div class="action-buttons">
+            <button class="magical-btn primary" onclick="startAdventure()">
+              <span class="btn-text">Begin Your Journey</span>
+              <div class="sparkles"></div>
+            </button>
+
+            <button class="magical-btn secondary" onclick="showAbout()">
+              <span class="btn-text">Learn the Lore</span>
+            </button>
+          </div>
+
+          <div class="scroll-hint">
+            <p>Scroll down to discover your path...</p>
+            <div class="scroll-arrow">↓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Section with Video Background -->
+    <div class="about-section-wrapper">
+      <!-- You can add the same video here or use a different background -->
+      <video class="about-video-bg" autoplay loop muted playsinline>
+        <source src="/introvideo.mp4" type="video/mp4" />
+      </video>
+      <div class="about-overlay"></div>
+
+      <div class="magical-background">
+        <div class="stars"></div>
+        <div class="floating-particles"></div>
+
+        <div class="about-section" id="aboutSection">
+          <div class="about-content">
+            <h2>The Ancient Tale</h2>
+            <p>
+              Long ago, in a realm where magic flows through every stone and
+              shadow, brave souls ventured into mysterious dungeons seeking
+              wisdom, treasure, and their true destiny.
+            </p>
+            <p>
+              You are one such soul. Armed with courage and guided by an
+              mystical crystal ball, you must navigate through five treacherous
+              levels, each more challenging than the last.
+            </p>
+            <p>
+              Choose your path wisely, for every decision shapes your fate...
+            </p>
+
+            <button class="magical-btn primary" onclick="proceedToLogin()">
+              <span class="btn-text">Enter the Portal</span>
+              <div class="sparkles"></div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/scripts/welcome.js"></script>
+  </body>
+</html>
